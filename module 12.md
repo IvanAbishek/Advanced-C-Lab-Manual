@@ -14,13 +14,55 @@ Algorithm:
 7.	Move to the next node using the next pointer.
  
 Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
 
-//type your code here
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+struct Node *head = NULL;
+
+void push(int val) {
+    struct Node *newNode = (struct Node *)malloc(sizeof(struct Node));
+    newNode->data = val;
+    newNode->next = head;
+    head = newNode;
+}
+
+void display() {
+    struct Node *p = head;
+    if (p == NULL) {
+        printf("Stack is empty.\n");
+        return;
+    }
+    printf("Stack elements are:\n");
+    while (p != NULL) {
+        printf("%d\n", p->data);
+        p = p->next;
+    }
+}
+
+int main() {
+    push(10);
+    push(20);
+    push(30);
+
+    display();
+
+    return 0;
+}
+```
 
 Output:
-
-//paste your output here
-
+```
+Stack elements are:
+30
+20
+10
+```
 
 Result:
 Thus, the program to display stack elements using linked list is verified successfully. 
@@ -39,13 +81,55 @@ Algorithm:
 4.	Set head to point to the next node in the stack.
  
 Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
 
-//type your code here
+struct Node {
+    int data;
+    struct Node *next;
+};
 
+struct Node *head = NULL;
+
+void push(int val) {
+    struct Node *newNode = (struct Node *)malloc(sizeof(struct Node));
+    newNode->data = val;
+    newNode->next = head;
+    head = newNode;
+}
+
+void pop() {
+    if (head == NULL) {
+        printf("Stack is empty.\n");
+    } else {
+        struct Node *temp = head;
+        printf("Popped element: %d\n", head->data);
+        head = head->next;
+        free(temp);
+    }
+}
+
+int main() {
+    push(10);
+    push(20);
+    push(30);
+
+    pop();
+    pop();
+    pop();
+    pop();
+
+    return 0;
+}
+```
 Output:
-
-//paste your output here
-
+```
+Popped element: 30
+Popped element: 20
+Popped element: 10
+Stack is empty.
+```
 
 
 Result:
@@ -63,12 +147,60 @@ Algorithm:
 5.	End the display function.
  
 Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
 
-//type your code here
+struct Node {
+    int data;
+    struct Node *next;
+};
 
+struct Node *front = NULL;
+struct Node *rear = NULL;
+
+void enqueue(int val) {
+    struct Node *newNode = (struct Node *)malloc(sizeof(struct Node));
+    newNode->data = val;
+    newNode->next = NULL;
+
+    if (front == NULL) {
+        front = rear = newNode;
+    } else {
+        rear->next = newNode;
+        rear = newNode;
+    }
+}
+
+void display() {
+    if (front == NULL) {
+        printf("Queue is empty.\n");
+        return;
+    }
+    struct Node *temp = front;
+    printf("Queue elements are: ");
+    while (temp != NULL) {
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
+    printf("\n");
+}
+
+int main() {
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
+
+    display();
+
+    return 0;
+}
+```
 Output:
+```
 
-//paste your output here
+Queue elements are: 10 20 30
+```
 
 Result:
 Thus, the program to display queue elements using linked list is verified successfully.
@@ -89,12 +221,46 @@ Algorithm:
 6.	End of Enqueue Operation
  
 Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
 
-//type your code here
+struct Node {
+    int data;
+    struct Node *next;
+};
 
+struct Node *front = NULL;
+struct Node *rear = NULL;
+
+void enqueue(int val) {
+    struct Node *p = (struct Node *)malloc(sizeof(struct Node));
+    p->data = val;
+    p->next = NULL;
+
+    if (front == NULL && rear == NULL) {
+        front = rear = p;
+    } else {
+        rear->next = p;
+        rear = p;
+    }
+    printf("Inserted %d into the queue.\n", val);
+}
+
+int main() {
+    enqueue(15);
+    enqueue(25);
+    enqueue(35);
+
+    return 0;
+}
+```
 Output:
-
-//paste your output here
+```
+Inserted 15 into the queue.
+Inserted 25 into the queue.
+Inserted 35 into the queue.
+```
 
 Result:
 Thus, the program to insert elements in queue using linked list is verified successfully.
@@ -116,14 +282,57 @@ o	If the queue is empty (i.e., the front pointer is NULL), return an error or a 
 o	If the queue is not empty, return the data stored in the front node of the linked list (i.e., the element at the head of the queue).
 
 Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
 
-//type your code here
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+struct Node *front = NULL;
+struct Node *rear = NULL;
+
+void enqueue(int val) {
+    struct Node *newNode = (struct Node *)malloc(sizeof(struct Node));
+    newNode->data = val;
+    newNode->next = NULL;
+
+    if (front == NULL) {
+        front = rear = newNode;
+    } else {
+        rear->next = newNode;
+        rear = newNode;
+    }
+}
+
+int peek() {
+    if (front == NULL) {
+        printf("Queue is empty.\n");
+        return -1;
+    }
+    return front->data;
+}
+
+int main() {
+    enqueue(100);
+    enqueue(200);
+    enqueue(300);
+
+    int frontVal = peek();
+    if (frontVal != -1) {
+        printf("Front (peek) element of the queue: %d\n", frontVal);
+    }
+
+    return 0;
+}
+```
 
 Output:
-
-//paste your output here
-
-
+```
+Front (peek) element of the queue: 100
+```
 
 Result:
 
