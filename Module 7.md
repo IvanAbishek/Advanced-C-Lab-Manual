@@ -15,18 +15,61 @@ Else
 6.	Return 0
  
 Program:
+```
 
-//type your code here
+#include <stdio.h>
 
+struct eligible {
+    int age;
+    char n[50];
+};
 
+int main() {
+    struct eligible e[5];
+    int count, i;
+
+    printf("Enter the number of people: ");
+    scanf("%d", &count);
+
+    for (i = 0; i < count; i++) {
+        printf("\nEnter name and age for person %d: ", i + 1);
+        scanf("%s %d", e[i].n, &e[i].age);
+    }
+
+    for (i = 0; i < count; i++) {
+        printf("\nName: %s\n", e[i].n);
+        printf("Age: %d\n", e[i].age);
+        if (e[i].age <= 6) {
+            printf("Vaccine Eligibility: No\n");
+        } else {
+            printf("Vaccine Eligibility: Yes\n");
+        }
+    }
+
+    return 0;
+}
+
+```
 Output:
+```
+Enter the number of people: 2
 
-//paste your output here
+Enter name and age for person 1: Arun 5
+
+Enter name and age for person 2: Priya 21
+
+Name: Arun
+Age: 5
+Vaccine Eligibility: No
+
+Name: Priya
+Age: 21
+Vaccine Eligibility: Yes
 
 
 Result:
 Thus, the program is verified successfully. 
-
+```
 
 
 EXP NO:2 C PROGRAM FOR PASSING STRUCTURES AS FUNCTION ARGUMENTS AND RETURNING A STRUCTURE FROM A FUNCTION
@@ -43,18 +86,42 @@ Algorithm:
 7.	Return 0
  
 Program:
+```
+#include <stdio.h>
 
-//type your code here
+struct numbers {
+    int a;
+    int b;
+    int sum;
+};
 
+struct numbers add(struct numbers x) {
+    x.sum = x.a + x.b;
+    return x;
+}
 
+int main() {
+    struct numbers n, res;
+
+    printf("Enter values for a and b: ");
+    scanf("%d %d", &n.a, &n.b);
+
+    res = add(n);
+
+    printf("Sum = %d\n", res.sum);
+
+    return 0;
+}
+
+```
 
 
 Output:
 
-
-//paste your output here
-
-
+```
+Enter values for a and b: 15 25
+Sum = 40
+```
 
 
 Result:
@@ -85,21 +152,39 @@ Use scanf to input the file name into the name array.
 5.	Return 0 to indicate successful program execution.
  
 Program:
+```
 
-//type your code here
+#include <stdio.h>
+#include <stdlib.h>
 
+int main() {
+    FILE *p;
+    char name[50];
 
+    printf("Enter the file name: ");
+    scanf("%s", name);
 
+    p = fopen(name, "w");
+    if (p == NULL) {
+        printf("Error opening file!\n");
+        exit(1);
+    }
+
+    printf("File '%s' has been created and opened successfully.\n", name);
+
+    fclose(p);
+    printf("File closed successfully.\n");
+
+    return 0;
+}
+```
 
 Output:
-
-
-//paste your output here
-
-
-
-
-
+```
+Enter the file name: sample.txt
+File 'sample.txt' has been created and opened successfully.
+File closed successfully.
+```
 
 
 
@@ -132,19 +217,56 @@ Use scanf to input the file name into the name array and the number of strings i
 5.	Return 0 to indicate successful program execution.
  
 Program:
+```
 
-//type your code here
+#include <stdio.h>
+#include <stdlib.h>
 
+int main() {
+    FILE *p;
+    char name[50], text[100];
+    int num, i;
 
+    printf("Enter the file name: ");
+    scanf("%s", name);
 
+    printf("Enter the number of strings: ");
+    scanf("%d", &num);
+    getchar(); // Clear newline from input buffer
+
+    p = fopen(name, "w");
+    if (p == NULL) {
+        printf("Error opening file!\n");
+        exit(1);
+    }
+
+    printf("File opened successfully.\n");
+
+    for (i = 0; i < num; i++) {
+        printf("Enter string %d: ", i + 1);
+        fgets(text, sizeof(text), stdin);
+        fputs(text, p);
+    }
+
+    fclose(p);
+    printf("Data has been added successfully.\n");
+
+    return 0;
+}
+
+```
 
 Output:
+```
 
+Enter the file name: notes.txt
+Enter the number of strings: 2
+File opened successfully.
+Enter string 1: C programming file handling
+Enter string 2: Writing strings using fputs
+Data has been added successfully.
 
-//paste your output here
-
-
-
+```
 
 
 
@@ -186,19 +308,58 @@ Algorithm:
 13.End the program by returning 0.
 
 Program:
+```
 
-//type your code here
+#include <stdio.h>
+#include <stdlib.h>
 
+struct subject {
+    char name[50];
+    int marks;
+};
 
+int main() {
+    struct subject *s;
+    int n, i;
 
+    printf("Enter the number of subjects: ");
+    scanf("%d", &n);
+
+    s = (struct subject *)malloc(n * sizeof(struct subject));
+    if (s == NULL) {
+        printf("Memory allocation failed!\n");
+        return 1;
+    }
+
+    for (i = 0; i < n; i++) {
+        printf("Enter subject %d name and marks: ", i + 1);
+        scanf("%s %d", s[i].name, &s[i].marks);
+    }
+
+    printf("\nSubject Details:\n");
+    for (i = 0; i < n; i++) {
+        printf("Subject: %s, Marks: %d\n", s[i].name, s[i].marks);
+    }
+
+    free(s);
+
+    return 0;
+}
+```
 
 Output:
+```
+Enter the number of subjects: 3
+Enter subject 1 name and marks: Maths 92
+Enter subject 2 name and marks: Physics 88
+Enter subject 3 name and marks: C_Programming 95
 
+Subject Details:
+Subject: Maths, Marks: 92
+Subject: Physics, Marks: 88
+Subject: C_Programming, Marks: 95
 
-//paste your output here
-
-
-
+```
 
 
 
