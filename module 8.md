@@ -15,16 +15,58 @@ Algorithm:
 4.	Exit the program.
  
 Program:
+```
+#include <stdio.h>
 
-//type your code here
+int main() {
+    int n;
 
+    scanf("%d", &n);
 
+    switch (n) {
+        case 5:
+            printf("seventy one\n");
+            break;
+        case 6:
+            printf("seventy two\n");
+            break;
+        case 7:
+            printf("seventy three\n");
+            break;
+        case 8:
+            printf("seventy four\n");
+            break;
+        case 9:
+            printf("seventy five\n");
+            break;
+        case 10:
+            printf("seventy six\n");
+            break;
+        case 11:
+            printf("seventy seven\n");
+            break;
+        case 12:
+            printf("seventy eight\n");
+            break;
+        case 13:
+            printf("seventy nine\n");
+            break;
+        default:
+            printf("Greater than 13\n");
+            break;
+    }
 
-
+    return 0;
+}
+```
 Output:
+```
+8
+seventy four
+
+```
 
 
-//paste your output here
 
 
 
@@ -46,17 +88,40 @@ Algorithm:
 6.	End
  
 Program:
+```
+#include <stdio.h>
+#include <string.h>
 
-//type your code here
+int main() {
+    char a[50];
+    int i, c;
+    char h;
 
+    scanf("%s", a);
 
+    for (h = '0'; h <= '9'; h++) {
+        c = 0;
+        for (i = 0; a[i] != '\0'; i++) {
+            if (a[i] == h) {
+                c++;
+            }
+        }
+        printf("%d ", c);
+    }
+    printf("\n");
+
+    return 0;
+}
+
+```
 
 
 Output:
 
-
-//paste your output here
-
+```
+a11472o5t6
+0 2 1 0 1 1 1 1 0 0
+```
 
 
 
@@ -83,17 +148,89 @@ Free the memory allocated for each string in s Free the memory allocated for s
 7.	End
  
 Program:
+```
 
-//type your code here
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
+void swap(char *a, char *b) {
+    char temp[50];
+    strcpy(temp, a);
+    strcpy(a, b);
+    strcpy(b, temp);
+}
 
+int next_permutation(int n, char s[][50]) {
+    int i = n - 2;
+    while (i >= 0 && strcmp(s[i], s[i + 1]) >= 0) {
+        i--;
+    }
+    if (i < 0) {
+        return 0;
+    }
+
+    int j = n - 1;
+    while (strcmp(s[i], s[j]) >= 0) {
+        j--;
+    }
+
+    swap(s[i], s[j]);
+
+    int left = i + 1, right = n - 1;
+    while (left < right) {
+        swap(s[left], s[right]);
+        left++;
+        right--;
+    }
+
+    return 1;
+}
+
+int main() {
+    int n, i, j;
+    char s[10][50];
+
+    scanf("%d", &n);
+    for (i = 0; i < n; i++) {
+        scanf("%s", s[i]);
+    }
+
+    // Sort initially in lexicographical order
+    for (i = 0; i < n - 1; i++) {
+        for (j = i + 1; j < n; j++) {
+            if (strcmp(s[i], s[j]) > 0) {
+                swap(s[i], s[j]);
+            }
+        }
+    }
+
+    do {
+        for (i = 0; i < n; i++) {
+            printf("%s%c", s[i], (i == n - 1) ? '\n' : ' ');
+        }
+    } while (next_permutation(n, s));
+
+    return 0;
+}
+
+```
 
 
 Output:
 
-
-//paste your output here
-
+```
+3
+ab
+bc
+cd
+ab bc cd
+ab cd bc
+bc ab cd
+bc cd ab
+cd ab bc
+cd bc ab
+```
 
 
 
@@ -116,18 +253,41 @@ Algorithm:
 7.	End
  
 Program:
+```
+#include <stdio.h>
 
-//type your code here
+int main() {
+    int n, i, j, min, len;
 
+    scanf("%d", &n);
+    len = n * 2 - 1;
+
+    for (i = 0; i < len; i++) {
+        for (j = 0; j < len; j++) {
+            min = i < j ? i : j;
+            min = min < len - i - 1 ? min : len - i - 1;
+            min = min < len - j - 1 ? min : len - j - 1;
+            printf("%d ", n - min);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
+```
 
 
 
 Output:
 
-
-//paste your output here
-
-
+```
+3
+3 3 3 3 3
+3 2 2 2 3
+3 2 1 2 3
+3 2 2 2 3
+3 3 3 3 3
+```
 
 
 
@@ -155,16 +315,33 @@ o	Call the square() function and display the result.
 5.	End.
 
 Program:
+```
+#include <stdio.h>
 
-//type your code here
+int square() {
+    int num;
+    printf("Enter a number: ");
+    scanf("%d", &num);
+    return num * num;
+}
 
+int main() {
+    int result;
+
+    result = square();
+    printf("Square of the number = %d\n", result);
+
+    return 0;
+}
+```
 
 
 
 Output:
-
-
-//paste your output here
+```
+Enter a number: 7
+Square of the number = 49
+```
 
 
 
